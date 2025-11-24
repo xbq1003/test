@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>恋爱占有率测试</title>
+    <title>恋爱占有率测试 - 50题专业版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Microsoft YaHei', sans-serif;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
         }
         
         body {
-            background-color: #f9f0ff;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
             color: #333;
             line-height: 1.6;
             padding: 20px;
-            background-image: linear-gradient(120deg, #f9f0ff 0%, #e6e6fa 100%);
             min-height: 100vh;
         }
         
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
-            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
             position: relative;
             overflow: hidden;
         }
@@ -39,64 +39,87 @@
             left: 0;
             width: 100%;
             height: 8px;
-            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            background: linear-gradient(90deg, #ff6b8b 0%, #ff8e8e 50%, #ffb8b8 100%);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
         }
         
         h1 {
-            text-align: center;
             color: #ff6b8b;
             margin-bottom: 10px;
-            font-size: 2.2rem;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
         
         .subtitle {
-            text-align: center;
-            color: #888;
-            margin-bottom: 30px;
-            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
         }
         
         .progress-container {
             width: 100%;
-            height: 10px;
+            height: 12px;
             background-color: #f0f0f0;
-            border-radius: 5px;
+            border-radius: 10px;
             margin-bottom: 30px;
             overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
         }
         
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            background: linear-gradient(90deg, #ff6b8b 0%, #ff8e8e 100%);
             width: 0%;
             transition: width 0.5s ease;
+            border-radius: 10px;
         }
         
-        .question-card {
+        .page-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ff6b8b;
+            font-weight: bold;
+        }
+        
+        .question-page {
             display: none;
             animation: fadeIn 0.5s ease;
         }
         
-        .question-card.active {
+        .question-page.active {
             display: block;
+        }
+        
+        .question-card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #ff6b8b;
         }
         
         .question-number {
             color: #ff6b8b;
             font-weight: bold;
             margin-bottom: 5px;
+            font-size: 0.9rem;
         }
         
         .question-text {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
             color: #444;
         }
         
         .options {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
         }
         
         .option {
@@ -106,6 +129,8 @@
             cursor: pointer;
             transition: all 0.3s ease;
             border: 2px solid transparent;
+            display: flex;
+            align-items: center;
         }
         
         .option:hover {
@@ -119,6 +144,10 @@
             border-color: #ff6b8b;
         }
         
+        .option input {
+            margin-right: 10px;
+        }
+        
         .buttons {
             display: flex;
             justify-content: space-between;
@@ -126,13 +155,17 @@
         }
         
         button {
-            padding: 12px 25px;
+            padding: 14px 30px;
             border: none;
             border-radius: 30px;
             cursor: pointer;
             font-size: 1rem;
             font-weight: bold;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
         
         #prev-btn {
@@ -144,386 +177,484 @@
             background-color: #e0e0e0;
         }
         
-        #next-btn, #restart-btn {
-            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+        #next-btn, #submit-btn, #restart-btn {
+            background: linear-gradient(90deg, #ff6b8b 0%, #ff8e8e 100%);
             color: white;
         }
         
-        #next-btn:hover, #restart-btn:hover {
+        #next-btn:hover, #submit-btn:hover, #restart-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
         }
         
         button:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
         }
         
         .result-container {
             text-align: center;
             display: none;
             animation: fadeIn 0.5s ease;
+            padding: 20px;
         }
         
         .result-title {
             color: #ff6b8b;
             margin-bottom: 20px;
-            font-size: 1.8rem;
+            font-size: 2rem;
         }
         
-        .percentage {
-            font-size: 4rem;
+        .percentage-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+        }
+        
+        .percentage-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#ff6b8b 0%, #f0f0f0 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: background 1.5s ease;
+        }
+        
+        .percentage-circle::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .percentage-value {
+            position: relative;
+            font-size: 2.5rem;
             font-weight: bold;
             color: #ff6b8b;
-            margin: 20px 0;
-            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-level {
+            font-size: 1.5rem;
+            color: #ff6b8b;
+            margin: 10px 0;
+            font-weight: bold;
         }
         
         .result-description {
             background-color: #f9f0ff;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 25px;
+            border-radius: 15px;
             margin-top: 20px;
             text-align: left;
+            line-height: 1.8;
         }
         
         .heart {
             color: #ff6b8b;
-            font-size: 2rem;
-            margin: 10px 0;
+            font-size: 2.5rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease infinite;
+        }
+        
+        .tips {
+            background-color: #fff9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .tips h3 {
+            color: #ff6b8b;
+            margin-bottom: 10px;
         }
         
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
-        @media (max-width: 600px) {
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
             .container {
                 padding: 20px;
             }
             
             h1 {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
             
             .buttons {
                 flex-direction: column;
-                gap: 10px;
+                gap: 15px;
             }
             
             button {
                 width: 100%;
             }
+            
+            .percentage-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .percentage-value {
+                font-size: 2rem;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>💖 恋爱占有率测试 💖</h1>
-        <p class="subtitle">测测你在恋爱中的占有欲有多强？</p>
+        <header>
+            <h1><i class="fas fa-heart"></i> 恋爱占有率测试 <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">50题专业版 | 深入分析你在恋爱关系中的占有欲程度</p>
+        </header>
         
         <div class="progress-container">
             <div class="progress-bar" id="progress-bar"></div>
         </div>
         
-        <div class="question-card active" id="question-1">
-            <div class="question-number">问题 1 / 10</div>
-            <div class="question-text">如果你的伴侣和异性朋友单独吃饭，你会怎么想？</div>
-            <div class="options">
-                <div class="option" data-value="0">完全没问题，信任是恋爱的基础</div>
-                <div class="option" data-value="1">有点介意，但不会干涉</div>
-                <div class="option" data-value="2">不太舒服，希望TA能提前告诉我</div>
-                <div class="option" data-value="3">非常介意，会直接表达不满</div>
-            </div>
-        </div>
+        <div class="page-indicator" id="page-indicator">第 1 页 / 共 10 页</div>
         
-        <div class="question-card" id="question-2">
-            <div class="question-number">问题 2 / 10</div>
-            <div class="question-text">你会经常查看伴侣的手机吗？</div>
-            <div class="options">
-                <div class="option" data-value="0">从不，尊重对方的隐私</div>
-                <div class="option" data-value="1">偶尔，但会先征得同意</div>
-                <div class="option" data-value="2">有时会偷偷查看</div>
-                <div class="option" data-value="3">经常检查，觉得这是了解对方的方式</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-3">
-            <div class="question-number">问题 3 / 10</div>
-            <div class="question-text">伴侣在社交媒体上发布与其他异性的合照，你的反应是？</div>
-            <div class="options">
-                <div class="option" data-value="0">点赞并评论，觉得这很正常</div>
-                <div class="option" data-value="1">不介意，但会好奇他们的关系</div>
-                <div class="option" data-value="2">有点吃醋，会询问照片的来历</div>
-                <div class="option" data-value="3">非常生气，要求TA删除照片</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-4">
-            <div class="question-number">问题 4 / 10</div>
-            <div class="question-text">你希望伴侣把所有空闲时间都留给你吗？</div>
-            <div class="options">
-                <div class="option" data-value="0">不，每个人都需要独立空间</div>
-                <div class="option" data-value="1">希望大部分时间在一起，但也尊重TA的个人时间</div>
-                <div class="option" data-value="2">希望尽可能多的时间在一起</div>
-                <div class="option" data-value="3">是的，恋爱就应该形影不离</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-5">
-            <div class="question-number">问题 5 / 10</div>
-            <div class="question-text">伴侣与前任保持联系，你的态度是？</div>
-            <div class="options">
-                <div class="option" data-value="0">完全接受，过去的事情就过去了</div>
-                <div class="option" data-value="1">可以接受普通朋友式的联系</div>
-                <div class="option" data-value="2">有点介意，希望TA减少联系</div>
-                <div class="option" data-value="3">绝对不能接受，要求彻底断绝联系</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-6">
-            <div class="question-number">问题 6 / 10</div>
-            <div class="question-text">你会要求伴侣随时报备行踪吗？</div>
-            <div class="options">
-                <div class="option" data-value="0">不会，信任对方不需要时刻监控</div>
-                <div class="option" data-value="1">偶尔会问，主要是出于关心</div>
-                <div class="option" data-value="2">希望TA能主动告诉我行踪</div>
-                <div class="option" data-value="3">是的，我需要知道TA每时每刻在哪里</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-7">
-            <div class="question-number">问题 7 / 10</div>
-            <div class="question-text">你会在伴侣面前表现出对其他异性的嫉妒吗？</div>
-            <div class="options">
-                <div class="option" data-value="0">很少或从不，觉得这样不成熟</div>
-                <div class="option" data-value="1">偶尔会，但会控制程度</div>
-                <div class="option" data-value="2">经常，想让TA知道我在乎</div>
-                <div class="option" data-value="3">总是如此，这是表达爱的方式</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-8">
-            <div class="question-number">问题 8 / 10</div>
-            <div class="question-text">你会干涉伴侣的穿衣风格吗？</div>
-            <div class="options">
-                <div class="option" data-value="0">不会，尊重TA的个人选择</div>
-                <div class="option" data-value="1">偶尔会给建议，但尊重TA的决定</div>
-                <div class="option" data-value="2">会表达自己的偏好，希望TA采纳</div>
-                <div class="option" data-value="3">会明确要求TA穿什么或不穿什么</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-9">
-            <div class="question-number">问题 9 / 10</div>
-            <div class="question-text">你希望伴侣把所有密码都告诉你吗？</div>
-            <div class="options">
-                <div class="option" data-value="0">不需要，信任比监控更重要</div>
-                <div class="option" data-value="1">如果TA愿意分享，我会接受</div>
-                <div class="option" data-value="2">希望知道，觉得这是坦诚的表现</div>
-                <div class="option" data-value="3">必须告诉我，否则就是不信任我</div>
-            </div>
-        </div>
-        
-        <div class="question-card" id="question-10">
-            <div class="question-number">问题 10 / 10</div>
-            <div class="question-text">你认为理想的恋爱关系应该是？</div>
-            <div class="options">
-                <div class="option" data-value="0">彼此独立又相互支持的伙伴关系</div>
-                <div class="option" data-value="1">亲密但有适当个人空间的伴侣</div>
-                <div class="option" data-value="2">彼此占有但保持基本尊重的恋人</div>
-                <div class="option" data-value="3">完全拥有对方，不分彼此的灵魂伴侣</div>
-            </div>
-        </div>
+        <!-- 问题页面将在这里动态生成 -->
+        <div id="questions-container"></div>
         
         <div class="buttons">
-            <button id="prev-btn" disabled>上一题</button>
-            <button id="next-btn">下一题</button>
+            <button id="prev-btn" disabled><i class="fas fa-arrow-left"></i> 上一页</button>
+            <button id="next-btn">下一页 <i class="fas fa-arrow-right"></i></button>
+            <button id="submit-btn" style="display: none;"><i class="fas fa-paper-plane"></i> 提交测试</button>
         </div>
         
         <div class="result-container" id="result-container">
             <div class="heart">❤️</div>
             <h2 class="result-title">你的恋爱占有率测试结果</h2>
-            <div class="percentage" id="percentage">0%</div>
+            <div class="percentage-container">
+                <div class="percentage-circle" id="percentage-circle">
+                    <div class="percentage-value" id="percentage-value">0%</div>
+                </div>
+            </div>
+            <div class="result-level" id="result-level">自由型恋人</div>
             <div class="result-description" id="result-description"></div>
-            <button id="restart-btn" style="margin-top: 30px;">重新测试</button>
+            <div class="tips">
+                <h3><i class="fas fa-lightbulb"></i> 恋爱小贴士</h3>
+                <p id="tips-content">健康的恋爱关系建立在信任和尊重的基础上。无论你的测试结果如何，最重要的是找到双方都舒适的相处方式。</p>
+            </div>
+            <button id="restart-btn" style="margin-top: 30px;"><i class="fas fa-redo"></i> 重新测试</button>
         </div>
+        
+        <footer>
+            <p>© 2023 恋爱占有率测试 | 本测试仅供娱乐参考</p>
+        </footer>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 获取DOM元素
             const progressBar = document.getElementById('progress-bar');
+            const pageIndicator = document.getElementById('page-indicator');
             const prevBtn = document.getElementById('prev-btn');
             const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
             const restartBtn = document.getElementById('restart-btn');
+            const questionsContainer = document.getElementById('questions-container');
             const resultContainer = document.getElementById('result-container');
-            const percentageEl = document.getElementById('percentage');
-            const resultDescriptionEl = document.getElementById('result-description');
+            const percentageCircle = document.getElementById('percentage-circle');
+            const percentageValue = document.getElementById('percentage-value');
+            const resultLevel = document.getElementById('result-level');
+            const resultDescription = document.getElementById('result-description');
+            const tipsContent = document.getElementById('tips-content');
             
-            // 问题卡片
-            const questionCards = document.querySelectorAll('.question-card');
-            const options = document.querySelectorAll('.option');
+            // 测试配置
+            const QUESTIONS_PER_PAGE = 5;
+            const TOTAL_QUESTIONS = 50;
+            const TOTAL_PAGES = Math.ceil(TOTAL_QUESTIONS / QUESTIONS_PER_PAGE);
             
             // 测试状态
-            let currentQuestion = 1;
-            let totalQuestions = questionCards.length;
-            let answers = new Array(totalQuestions).fill(null);
+            let currentPage = 1;
+            let answers = new Array(TOTAL_QUESTIONS).fill(null);
+            
+            // 问题数据
+            const questions = [
+                "如果你的伴侣和异性朋友单独吃饭，你会怎么想？",
+                "你会经常查看伴侣的手机吗？",
+                "伴侣在社交媒体上发布与其他异性的合照，你的反应是？",
+                "你希望伴侣把所有空闲时间都留给你吗？",
+                "伴侣与前任保持联系，你的态度是？",
+                "你会要求伴侣随时报备行踪吗？",
+                "你会在伴侣面前表现出对其他异性的嫉妒吗？",
+                "你会干涉伴侣的穿衣风格吗？",
+                "你希望伴侣把所有密码都告诉你吗？",
+                "你认为理想的恋爱关系应该是？",
+                "如果你的伴侣忘记你们的纪念日，你会？",
+                "你会因为伴侣没有及时回复消息而生气吗？",
+                "你会在伴侣的朋友圈里频繁刷存在感吗？",
+                "你会检查伴侣的社交媒体关注列表吗？",
+                "你希望伴侣删除所有异性朋友的联系方式吗？",
+                "你会因为伴侣夸奖别人而吃醋吗？",
+                "你会在伴侣工作时频繁联系TA吗？",
+                "你会要求伴侣在社交账号上公开你们的关系吗？",
+                "你会因为伴侣和同事聚餐而怀疑TA吗？",
+                "你会在伴侣与朋友聚会时不断打电话吗？",
+                "你会查看伴侣的聊天记录吗？",
+                "你会要求伴侣为你改变穿衣风格吗？",
+                "你会因为伴侣不接电话而胡思乱想吗？",
+                "你会要求伴侣减少与朋友的聚会时间吗？",
+                "你会因为伴侣关注异性网红而生气吗？",
+                "你会要求伴侣随时共享位置吗？",
+                "你会因为伴侣的异性朋友而和TA吵架吗？",
+                "你会要求伴侣删除所有前任的照片吗？",
+                "你会检查伴侣的购物记录和消费情况吗？",
+                "你会要求伴侣在朋友圈发你们的合照吗？",
+                "你会因为伴侣和异性同事合作项目而不安吗？",
+                "你会要求伴侣报告每天的行踪吗？",
+                "你会因为伴侣不点赞你的朋友圈而生气吗？",
+                "你会查看伴侣的通话记录吗？",
+                "你会要求伴侣减少与家人的联系吗？",
+                "你会因为伴侣不记得你说过的话而失望吗？",
+                "你会要求伴侣放弃某些兴趣爱好吗？",
+                "你会因为伴侣和异性聊天而质问TA吗？",
+                "你会要求伴侣随时接听你的电话吗？",
+                "你会因为伴侣不公开恋情而怀疑TA的真心吗？",
+                "你会查看伴侣的浏览器历史记录吗？",
+                "你会要求伴侣为你改变生活习惯吗？",
+                "你会因为伴侣不介绍你给TA的朋友认识而生气吗？",
+                "你会要求伴侣报告每笔开销吗？",
+                "你会因为伴侣不陪你过节而发脾气吗？",
+                "你会要求伴侣删除所有异性好友吗？",
+                "你会因为伴侣不记得你的喜好而难过吗？",
+                "你会要求伴侣放弃个人空间吗？",
+                "你会因为伴侣不秒回消息而冷战吗？",
+                "你会要求伴侣事事以你为先吗？"
+            ];
+            
+            // 初始化问题页面
+            function initializeQuestions() {
+                questionsContainer.innerHTML = '';
+                
+                for (let page = 1; page <= TOTAL_PAGES; page++) {
+                    const questionPage = document.createElement('div');
+                    questionPage.className = `question-page ${page === 1 ? 'active' : ''}`;
+                    questionPage.id = `page-${page}`;
+                    
+                    const startIndex = (page - 1) * QUESTIONS_PER_PAGE;
+                    const endIndex = Math.min(startIndex + QUESTIONS_PER_PAGE, TOTAL_QUESTIONS);
+                    
+                    for (let i = startIndex; i < endIndex; i++) {
+                        const questionCard = document.createElement('div');
+                        questionCard.className = 'question-card';
+                        
+                        const questionNumber = document.createElement('div');
+                        questionNumber.className = 'question-number';
+                        questionNumber.textContent = `问题 ${i + 1} / ${TOTAL_QUESTIONS}`;
+                        
+                        const questionText = document.createElement('div');
+                        questionText.className = 'question-text';
+                        questionText.textContent = questions[i];
+                        
+                        const options = document.createElement('div');
+                        options.className = 'options';
+                        
+                        const optionTexts = [
+                            "完全不符合",
+                            "不太符合", 
+                            "一般",
+                            "比较符合",
+                            "完全符合"
+                        ];
+                        
+                        for (let j = 0; j < 5; j++) {
+                            const option = document.createElement('div');
+                            option.className = 'option';
+                            if (answers[i] === j) {
+                                option.classList.add('selected');
+                            }
+                            
+                            const input = document.createElement('input');
+                            input.type = 'radio';
+                            input.name = `question-${i}`;
+                            input.value = j;
+                            if (answers[i] === j) {
+                                input.checked = true;
+                            }
+                            
+                            const label = document.createElement('span');
+                            label.textContent = optionTexts[j];
+                            
+                            option.appendChild(input);
+                            option.appendChild(label);
+                            
+                            option.addEventListener('click', function() {
+                                const siblings = options.querySelectorAll('.option');
+                                siblings.forEach(sibling => {
+                                    sibling.classList.remove('selected');
+                                });
+                                this.classList.add('selected');
+                                input.checked = true;
+                                answers[i] = j;
+                                updateButtonStates();
+                            });
+                            
+                            options.appendChild(option);
+                        }
+                        
+                        questionCard.appendChild(questionNumber);
+                        questionCard.appendChild(questionText);
+                        questionCard.appendChild(options);
+                        questionPage.appendChild(questionCard);
+                    }
+                    
+                    questionsContainer.appendChild(questionPage);
+                }
+                
+                updateProgress();
+                updateButtonStates();
+            }
             
             // 更新进度条
             function updateProgress() {
-                const progress = ((currentQuestion - 1) / totalQuestions) * 100;
+                const answeredCount = answers.filter(answer => answer !== null).length;
+                const progress = (answeredCount / TOTAL_QUESTIONS) * 100;
                 progressBar.style.width = `${progress}%`;
+                
+                pageIndicator.textContent = `第 ${currentPage} 页 / 共 ${TOTAL_PAGES} 页`;
             }
             
-            // 显示当前问题
-            function showQuestion(questionNum) {
-                questionCards.forEach(card => {
-                    card.classList.remove('active');
-                });
-                document.getElementById(`question-${questionNum}`).classList.add('active');
+            // 更新按钮状态
+            function updateButtonStates() {
+                const startIndex = (currentPage - 1) * QUESTIONS_PER_PAGE;
+                const endIndex = Math.min(startIndex + QUESTIONS_PER_PAGE, TOTAL_QUESTIONS);
                 
-                // 更新按钮状态
-                prevBtn.disabled = questionNum === 1;
+                const pageAnswers = answers.slice(startIndex, endIndex);
+                const allAnswered = pageAnswers.every(answer => answer !== null);
                 
-                if (questionNum === totalQuestions) {
-                    nextBtn.textContent = '查看结果';
+                prevBtn.disabled = currentPage === 1;
+                nextBtn.disabled = !allAnswered;
+                
+                if (currentPage === TOTAL_PAGES) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'flex';
+                    submitBtn.disabled = !allAnswered;
                 } else {
-                    nextBtn.textContent = '下一题';
+                    nextBtn.style.display = 'flex';
+                    submitBtn.style.display = 'none';
                 }
-                
-                // 恢复已选择的选项
-                const currentOptions = document.querySelectorAll(`#question-${questionNum} .option`);
-                currentOptions.forEach((option, index) => {
-                    if (answers[questionNum - 1] === index) {
-                        option.classList.add('selected');
-                    } else {
-                        option.classList.remove('selected');
-                    }
-                });
                 
                 updateProgress();
             }
             
-            // 选择选项
-            options.forEach(option => {
-                option.addEventListener('click', function() {
-                    const questionCard = this.closest('.question-card');
-                    const questionId = questionCard.id.split('-')[1];
-                    
-                    // 移除同一问题中其他选项的选中状态
-                    const siblings = questionCard.querySelectorAll('.option');
-                    siblings.forEach(sibling => {
-                        sibling.classList.remove('selected');
-                    });
-                    
-                    // 标记当前选项为选中
-                    this.classList.add('selected');
-                    
-                    // 保存答案
-                    const optionIndex = Array.from(siblings).indexOf(this);
-                    answers[questionId - 1] = optionIndex;
+            // 显示指定页面
+            function showPage(pageNum) {
+                document.querySelectorAll('.question-page').forEach(page => {
+                    page.classList.remove('active');
                 });
-            });
-            
-            // 下一题按钮
-            nextBtn.addEventListener('click', function() {
-                if (currentQuestion === totalQuestions) {
-                    // 计算并显示结果
-                    calculateResult();
-                } else {
-                    if (answers[currentQuestion - 1] !== null) {
-                        currentQuestion++;
-                        showQuestion(currentQuestion);
-                    } else {
-                        alert('请先选择一个答案！');
-                    }
-                }
-            });
-            
-            // 上一题按钮
-            prevBtn.addEventListener('click', function() {
-                if (currentQuestion > 1) {
-                    currentQuestion--;
-                    showQuestion(currentQuestion);
-                }
-            });
-            
-            // 重新测试按钮
-            restartBtn.addEventListener('click', function() {
-                currentQuestion = 1;
-                answers = new Array(totalQuestions).fill(null);
-                showQuestion(currentQuestion);
-                resultContainer.style.display = 'none';
-                document.querySelectorAll('.question-card').forEach(card => {
-                    card.style.display = 'none';
-                });
-                document.getElementById('question-1').style.display = 'block';
-            });
+                document.getElementById(`page-${pageNum}`).classList.add('active');
+                currentPage = pageNum;
+                updateButtonStates();
+            }
             
             // 计算测试结果
             function calculateResult() {
-                // 计算总分（每个选项的值0-3）
                 let totalScore = 0;
-                answers.forEach((answer, index) => {
+                answers.forEach(answer => {
                     if (answer !== null) {
-                        totalScore += parseInt(document.querySelectorAll(`#question-${index+1} .option`)[answer].getAttribute('data-value'));
+                        totalScore += answer;
                     }
                 });
                 
-                // 计算百分比（最高分是3*10=30）
-                const percentage = Math.round((totalScore / 30) * 100);
+                // 最高分是4*50=200，转换为百分比
+                const percentage = Math.round((totalScore / 200) * 100);
                 
-                // 显示结果
-                percentageEl.textContent = `${percentage}%`;
+                // 更新百分比圆形图
+                percentageCircle.style.background = `conic-gradient(#ff6b8b ${percentage}%, #f0f0f0 ${percentage}%)`;
+                percentageValue.textContent = `${percentage}%`;
                 
-                // 根据百分比显示不同的描述
+                // 根据百分比显示不同的结果
+                let level = '';
                 let description = '';
+                let tips = '';
+                
                 if (percentage <= 20) {
-                    description = `
-                        <h3>自由型恋人</h3>
-                        <p>你的恋爱占有率非常低，你非常尊重伴侣的个人空间和独立性。在恋爱中，你更看重彼此的信任和自由，不会过分干涉对方的生活。这种关系模式健康且成熟，但也要注意适当表达自己的情感需求，避免让对方感觉你不够在乎。</p>
-                        <p><strong>建议：</strong>继续保持健康的边界感，但也不要忘记适时表达爱意和关心，让伴侣感受到你的重视。</p>
-                    `;
+                    level = '自由型恋人';
+                    description = '你的恋爱占有率非常低，你非常尊重伴侣的个人空间和独立性。在恋爱中，你更看重彼此的信任和自由，不会过分干涉对方的生活。这种关系模式健康且成熟，但也要注意适当表达自己的情感需求，避免让对方感觉你不够在乎。';
+                    tips = '继续保持健康的边界感，但也不要忘记适时表达爱意和关心，让伴侣感受到你的重视。偶尔的小惊喜和浪漫表达可以增进感情。';
                 } else if (percentage <= 40) {
-                    description = `
-                        <h3>平衡型恋人</h3>
-                        <p>你的恋爱占有率适中，能够在亲密和独立之间找到良好的平衡。你既重视与伴侣的亲密关系，也尊重彼此的个人空间。这种关系模式通常比较稳定和健康，双方都能感受到被爱和被尊重。</p>
-                        <p><strong>建议：</strong>继续保持这种健康的平衡，偶尔的小醋意可以增加情趣，但注意不要过度。</p>
-                    `;
+                    level = '平衡型恋人';
+                    description = '你的恋爱占有率适中，能够在亲密和独立之间找到良好的平衡。你既重视与伴侣的亲密关系，也尊重彼此的个人空间。这种关系模式通常比较稳定和健康，双方都能感受到被爱和被尊重。';
+                    tips = '继续保持这种健康的平衡，偶尔的小醋意可以增加情趣，但注意不要过度。定期进行深度沟通，了解彼此的需求和期望。';
                 } else if (percentage <= 60) {
-                    description = `
-                        <h3>关注型恋人</h3>
-                        <p>你的恋爱占有率中等偏高，你在恋爱中比较投入，希望与伴侣保持密切的联系。你可能会偶尔吃醋或表现出占有欲，但这通常是因为你在乎对方。只要不过度，这种关注可以让伴侣感受到你的爱意。</p>
-                        <p><strong>建议：</strong>适当控制自己的占有欲，给伴侣一定的自由空间，信任是长久关系的基础。</p>
-                    `;
+                    level = '关注型恋人';
+                    description = '你的恋爱占有率中等偏高，你在恋爱中比较投入，希望与伴侣保持密切的联系。你可能会偶尔吃醋或表现出占有欲，但这通常是因为你在乎对方。只要不过度，这种关注可以让伴侣感受到你的爱意。';
+                    tips = '适当控制自己的占有欲，给伴侣一定的自由空间，信任是长久关系的基础。尝试培养自己的兴趣爱好，减少对伴侣的过度关注。';
                 } else if (percentage <= 80) {
-                    description = `
-                        <h3>占有型恋人</h3>
-                        <p>你的恋爱占有率较高，在恋爱中表现出较强的占有欲。你希望完全拥有伴侣，可能会经常检查对方的行踪或社交圈。这种强烈的爱意虽然源于深厚的感情，但过度的占有可能会让伴侣感到压力。</p>
-                        <p><strong>建议：</strong>试着给伴侣更多信任和空间，过度控制反而可能损害关系。健康的爱情需要呼吸的空间。</p>
-                    `;
+                    level = '占有型恋人';
+                    description = '你的恋爱占有率较高，在恋爱中表现出较强的占有欲。你希望完全拥有伴侣，可能会经常检查对方的行踪或社交圈。这种强烈的爱意虽然源于深厚的感情，但过度的占有可能会让伴侣感到压力。';
+                    tips = '试着给伴侣更多信任和空间，过度控制反而可能损害关系。健康的爱情需要呼吸的空间。学习区分健康关心和过度控制之间的界限。';
                 } else {
-                    description = `
-                        <h3>控制型恋人</h3>
-                        <p>你的恋爱占有率非常高，表现出极强的控制欲和占有欲。你希望完全掌控伴侣的一切，这可能会让对方感到窒息和压力。虽然这源于深深的爱意，但这种关系模式往往不利于长久发展。</p>
-                        <p><strong>建议：</strong>认真反思自己的行为对关系的影响，学会信任和放手。爱情不是占有，而是相互成就。如果可能，考虑寻求专业心理咨询帮助。</p>
-                    `;
+                    level = '控制型恋人';
+                    description = '你的恋爱占有率非常高，表现出极强的控制欲和占有欲。你希望完全掌控伴侣的一切，这可能会让对方感到窒息和压力。虽然这源于深深的爱意，但这种关系模式往往不利于长久发展。';
+                    tips = '认真反思自己的行为对关系的影响，学会信任和放手。爱情不是占有，而是相互成就。如果可能，考虑寻求专业心理咨询帮助，学习建立健康的亲密关系模式。';
                 }
                 
-                resultDescriptionEl.innerHTML = description;
+                resultLevel.textContent = level;
+                resultDescription.textContent = description;
+                tipsContent.textContent = tips;
                 
-                // 隐藏问题，显示结果
-                document.querySelectorAll('.question-card').forEach(card => {
-                    card.style.display = 'none';
-                });
+                // 显示结果页面
+                questionsContainer.style.display = 'none';
                 document.querySelector('.buttons').style.display = 'none';
                 resultContainer.style.display = 'block';
             }
             
+            // 事件监听
+            prevBtn.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    showPage(currentPage - 1);
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentPage < TOTAL_PAGES) {
+                    showPage(currentPage + 1);
+                }
+            });
+            
+            submitBtn.addEventListener('click', function() {
+                calculateResult();
+            });
+            
+            restartBtn.addEventListener('click', function() {
+                currentPage = 1;
+                answers = new Array(TOTAL_QUESTIONS).fill(null);
+                questionsContainer.style.display = 'block';
+                document.querySelector('.buttons').style.display = 'flex';
+                resultContainer.style.display = 'none';
+                initializeQuestions();
+            });
+            
             // 初始化
-            showQuestion(currentQuestion);
+            initializeQuestions();
         });
     </script>
 </body>
